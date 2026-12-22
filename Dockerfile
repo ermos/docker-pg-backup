@@ -4,7 +4,7 @@
 ARG PG_VERSION=16
 
 # Build stage
-FROM golang:1.25.5-alpine AS builder
+FROM golang:1.26-alpine AS builder
 
 WORKDIR /app
 
@@ -24,7 +24,10 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /pg-backup .
 
 # Final stage
-FROM alpine:3.21
+FROM alpine:3.22
+
+# Apply security updates newer than the base image
+RUN apk upgrade --no-cache
 
 ARG PG_VERSION
 
